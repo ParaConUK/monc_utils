@@ -134,7 +134,7 @@ def get_horiz_coords(cubes, coord):
     if 'long' in coord: idim = 0
     if 'lat' in coord:  idim = 1
     
-    print(f'{coord=} {idim=}')
+    logger.info(f'{coord=} {idim=}')
     
     coord_u = coord_p = None
     for cube in cubes:
@@ -160,11 +160,11 @@ def get_horiz_coords(cubes, coord):
                     if grid[idim]:
                         if coord_u is None or cube_coord.shape[0] > coord_u.shape[0]: 
                             coord_u = cube_coord
-                            print(f'Set coord_{["u","v"][idim]} for {idim=} {coord_u}')
+                            logger.info(f'Set coord_{["u","v"][idim]} for {idim=} {coord_u}')
                     else:
                         if coord_p is None or cube_coord.shape[0] > coord_p.shape[0]: 
                             coord_p = cube_coord     
-                            print(f'Set coord_p for {idim=} {coord_p}')
+                            logger.info(f'Set coord_p for {idim=} {coord_p}')
                             
                 # else:
                 #     print(f'No {coord} in {coord_names}.')

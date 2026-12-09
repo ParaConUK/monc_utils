@@ -564,6 +564,27 @@ def qsat(T, p) :
 
     return qs
 
+def dry_potential_temperature(T, pi):
+    """
+    Dry potentential temperature.
+
+    Derived variable name: theta_c
+
+    Parameters
+    ----------
+    T : numpy array or xarray DataArray
+        Temperature. (K)
+    pi: numpy array or xarray DataArray
+        Exner Pressure (1).
+
+    Returns
+    -------
+    theta : numpy array or xarray DataArray
+        Dry potentential temperature.
+    """
+    theta = T / pi
+    return theta
+
 def dqsatbydT(T, p) :
     """
     :math:`{alpha= dq_{s}}/{dT}`.
@@ -1587,6 +1608,10 @@ derived_vars = {
         {'vars': ('T', 'pressure', 'q_vapour'),
          'func': wet_bulb_temperature,
          'units': 'K'},
+    'theta_c':
+        {'vars':('T', 'exner'),
+         'func':dry_potential_temperature,
+         'units': 'K'},         
     'theta_w':
         {'vars': ('T', 'pressure', 'q_vapour'),
          'func': wet_bulb_potential_temperature,

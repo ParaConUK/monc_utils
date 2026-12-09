@@ -3,7 +3,9 @@
 Created on Mon Aug  2 11:01:11 2021.
 
 @author: Peter Clark
+
 """
+
 import numpy as np
 import xarray as xr
 import typing
@@ -35,8 +37,6 @@ from loguru import logger
 
 import re
 
-stash_pattern = re.compile("^m01s[0-9]{2}i[0-9]{3}$")
-
 """
 Hierarchy
 
@@ -54,9 +54,13 @@ get_um_data_on_grid
                 d_by_dx_field_native
                 d_by_dy_field_native
                 d_by_dz_field_native
+
             correct_grid_and_units
 
 """
+
+stash_pattern = re.compile("^m01s[0-9]{2}i[0-9]{3}$")
+
 
 def set_um_datain_options(opts:dict):
     global um_datain_options
@@ -70,15 +74,32 @@ def set_um_stashmap(stash_map_update:dict):
     logger.info('Updated stash_map.')
     return
 
-def get_grid_type(field, var_name):
+def get_grid_type(field:xr.DataArray, var_name:str)->tuple[bool, bool, bool]:
+    """
+    Generate bool tuple (x, y, z) indicating location on C-grid.
 
-    in_grid_type = TGRID
+    Parameters
+    ----------
+    field : xr.DataArray
+        UM field.
+    var_name : str
+        Name of field.
+
+    Returns
+    -------
+    tuple(bool)
+        Loaction in C grid.
+    units : str
+        Field units (from var_properties).
+
+    """
+
+    in_grid_type = list(TGRID)
     units = ''
     
     for i, coord in enumerate(['longitude','latitude','model_level_number']):
         c = get_full_dim_name(field, coord)
-        if c is not None :
-            
+        if c is not None :           
             match c[-2:]:
                 case '_p':
                     in_grid_type[i] = PGRID[i]
@@ -91,7 +112,7 @@ def get_grid_type(field, var_name):
         elif var_name in var_properties:
             in_grid_type[i] = var_properties[var_name]['grid'][i]
             units = var_properties[var_name]['units']
-    return in_grid_type, units
+    return tuple(in_grid_type), units
 
 
 def coords_to_latlon(field:xr.DataArray, offsets:typing.Optional[dict]=None):
@@ -400,8 +421,12 @@ def get_um_data(source_dataset,
             vard = get_um_field(source_dataset, 
                                 name=var_name, 
                                 add_name=add_name)
-        elif var_name in stash_map:
-            vard = get_um_field(source_dataset, stash=stash_map[var_name])
+        elif var_name in stash_map \
+            and (stash_map[var_name] in source_dataset \
+                 or f'STASH_{stash_map[var_name]}' in source_dataset) :
+            vard = get_um_field(source_dataset, 
+                                name=stash_map[var_name], 
+                                add_name=add_name)
             vard.name = var_name           
 
         elif options is not None \

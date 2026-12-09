@@ -26,7 +26,7 @@ copyright = '2019-2025 Peter Clark'
 author = 'Peter Clark'
 
 # The full version, including alpha/beta/rc tags
-release = '0.4.3'
+release = '0.5.5'
 
 # -- General configuration ---------------------------------------------------
 master_doc = 'index'

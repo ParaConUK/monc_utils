@@ -2,7 +2,13 @@
 
 ## [Unreleased](https://github.com/ParaConUK/monc_utils/tree/HEAD)
 
-[Full Changelog](https://github.com/ParaConUK/monc_utils/compare/v0.5.4...HEAD)
+[Full Changelog](https://github.com/ParaConUK/monc_utils/compare/v0.5.5...HEAD)
+
+## [v0.5.5](https://github.com/ParaConUK/monc_utils/tree/v0.5.5)
+
+Minor fix to the ``io_um`` package to correct grid identification.  
+
+[Full Changelog](https://github.com/ParaConUK/monc_utils/compare/v0.5.4...v0.5.5)
 
 ## [v0.5.4](https://github.com/ParaConUK/monc_utils/tree/v0.5.4)
 

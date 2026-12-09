@@ -7,12 +7,12 @@ from loguru import logger
 
 logger.disable("monc_utils.io")
 
-PGRID = [False,False,False]
-UGRID = [True,False,False]
-VGRID = [False,True,False]
-WGRID = [False,False,True]
+PGRID = (False,False,False)
+UGRID = (True,False,False)
+VGRID = (False,True,False)
+WGRID = (False,False,True)
 TGRID = PGRID
-BGRID = [True,True,False]
+BGRID = (True,True,False)
 
 #   Mapping of data locations on grid via logical triplet:
 #   logical[u-point,v-point,w-point]

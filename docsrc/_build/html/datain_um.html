@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
-    <title>The datain module. &#8212; monc_utils 0.4.2 documentation</title>
+    <title>The datain module. &#8212; monc_utils 0.5.5 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css" />
     <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
@@ -34,7 +34,7 @@
         <li class="right" >
           <a href="io_um.html" title="The io_um sub-package."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">monc_utils 0.4.2 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">monc_utils 0.5.5 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="io_um.html" accesskey="U">The io_um sub-package.</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">The datain module.</a></li> 
       </ul>
@@ -73,23 +73,34 @@ the required grid and the name appended <code class="docutils literal notranslat
 <p>&#64;author: Peter Clark</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="monc_utils.io_um.datain.set_um_datain_options">
-<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">set_um_datain_options</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opts</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.set_um_datain_options" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">set_um_datain_options</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.set_um_datain_options" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="monc_utils.io_um.datain.set_um_stashmap">
-<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">set_um_stashmap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stash_map_update</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.set_um_stashmap" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">set_um_stashmap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stash_map_update</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.set_um_stashmap" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="monc_utils.io_um.datain.clean_dims">
-<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">clean_dims</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_dims</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.clean_dims" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="monc_utils.io_um.datain.get_coord">
-<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">get_coord</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimname</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.get_coord" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dt class="sig sig-object py" id="monc_utils.io_um.datain.get_grid_type">
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">get_grid_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">bool</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">bool</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#monc_utils.io_um.datain.get_grid_type" title="Permalink to this definition">¶</a></dt>
+<dd><p>Generate bool tuple (x, y, z) indicating location on C-grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>field</strong> (<em>xr.DataArray</em>) – UM field.</p></li>
+<li><p><strong>var_name</strong> (<em>str</em>) – Name of field.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><em>tuple(bool)</em> – Loaction in C grid.</p></li>
+<li><p><strong>units</strong> (<em>str</em>) – Field units (from var_properties).</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="monc_utils.io_um.datain.coords_to_latlon">
@@ -126,11 +137,20 @@ Keys are ‘x’, ‘y’, ‘z’]</p></li>
 <dl class="py function">
 <dt class="sig sig-object py" id="monc_utils.io_um.datain.coords_to_cartesian">
 <span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">coords_to_cartesian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.coords_to_cartesian" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>SPECIFIC TO UM</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field</strong> (<em>TYPE</em>) – DESCRIPTION.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="monc_utils.io_um.datain.get_um_field">
-<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">get_um_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stash</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.get_um_field" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">get_um_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.get_um_field" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read DataArray corresponding to stash_code from xarray dataset,
 Changing coordinates to more MONC-like.</p>
 <dl class="field-list simple">
@@ -151,30 +171,8 @@ Changing coordinates to more MONC-like.</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="monc_utils.io_um.datain.get_derived_um_vars">
-<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">get_derived_um_vars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derived_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.get_derived_um_vars" title="Permalink to this definition">¶</a></dt>
-<dd><p>Get data from source_dataset and compute required variable.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>source_dataset</strong> (<em>xarray.Dataset</em>) – Input (at least 2D) data.</p></li>
-<li><p><strong>var_name</strong> (<em>str</em>) – Name of variable to retrieve.</p></li>
-<li><p><strong>derived_vars</strong> (<em>dict</em>) – Maps var_name to function name and argument list.</p></li>
-<li><p><strong>options</strong> (<em>dict</em><em> (</em><em>optional - default=None</em><em>)</em>) – Options. Options possibly used are ‘dx’ and ‘dy’.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>vard</strong> – Required data.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>xarray.core.dataarray.DataArray</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="monc_utils.io_um.datain.get_um_data">
-<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">get_um_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_none</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.get_um_data" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">get_um_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_none</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.get_um_data" title="Permalink to this definition">¶</a></dt>
 <dd><p>Extract data or derived data field from source NetCDF dataset.</p>
 <p>If var_name is in source_dataset it is retrieved; if one of the primary
 variables with a key in var_properties the grid is corrected.
@@ -206,8 +204,36 @@ alias present in source_dataset is retrieved and renamed to var_name.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="monc_utils.io_um.datain.correct_um_grid_and_units">
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">correct_um_grid_and_units</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vard</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.correct_um_grid_and_units" title="Permalink to this definition">¶</a></dt>
+<dd><p>Correct input grid specification.
+SPECIFIC TO UM</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>var_name</strong> (<em>str</em>) – Name of variable to retrieve.</p></li>
+<li><p><strong>vard</strong> (<em>xr.core.dataarray.DataArray</em>) – Input (at least 2D) data.</p></li>
+<li><p><strong>source_dataset</strong> (<em>xr.core.dataset.Dataset</em>) – Source dataset for vard</p></li>
+<li><p><strong>options</strong> (<em>dict</em><em>(</em><em>optional - default=None</em><em>)</em>) – Options possibly used are ‘dx’ and ‘dy’.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>vard</strong> – Required data with corrected grid.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="monc_utils.io_um.datain.get_um_processed_var">
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">get_um_processed_var</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_none</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.get_um_processed_var" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="monc_utils.io_um.datain.get_um_and_transform">
-<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">get_um_and_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'p'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.get_um_and_transform" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">get_um_and_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'p'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.get_um_and_transform" title="Permalink to this definition">¶</a></dt>
 <dd><p>Extract data from dataset and transform to alternative grid.</p>
 <p>See get_data for derived variables.</p>
 <dl class="field-list simple">
@@ -231,7 +257,7 @@ alias present in source_dataset is retrieved and renamed to var_name.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="monc_utils.io_um.datain.get_um_data_on_grid">
-<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">get_um_data_on_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derived_dataset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rename_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'p'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.get_um_data_on_grid" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.datain.</span></span><span class="sig-name descname"><span class="pre">get_um_data_on_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derived_dataset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rename_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'p'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.datain.get_um_data_on_grid" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find data from source_dataset remapped to destination grid.</p>
 <p>Uses data from derived_dataset if present, otherwise uses
 get_and_transform to input from source_dataset and remap grid.
@@ -274,6 +300,11 @@ derived_dataset.</p>
 
 <span class="target" id="module-monc_utils.io_um"></span><p>Created on Mon Aug  2 11:21:15 2021</p>
 <p>&#64;author: Peter Clark</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="monc_utils.io_um.inverse_lookup">
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io_um.</span></span><span class="sig-name descname"><span class="pre">inverse_lookup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indict</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io_um.inverse_lookup" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
 </section>
 </section>
 
@@ -340,7 +371,7 @@ derived_dataset.</p>
         <li class="right" >
           <a href="io_um.html" title="The io_um sub-package."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">monc_utils 0.4.2 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">monc_utils 0.5.5 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="io_um.html" >The io_um sub-package.</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">The datain module.</a></li> 
       </ul>
