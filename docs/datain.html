@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
-    <title>The datain module. &#8212; monc_utils 0.4.2 documentation</title>
+    <title>The datain module. &#8212; monc_utils 0.5.5 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css" />
     <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
@@ -34,7 +34,7 @@
         <li class="right" >
           <a href="io.html" title="The io sub-package."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">monc_utils 0.4.2 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">monc_utils 0.5.5 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="io.html" accesskey="U">The io sub-package.</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">The datain module.</a></li> 
       </ul>
@@ -75,15 +75,60 @@ the required grid and the name appended <code class="docutils literal notranslat
 <span class="target" id="module-monc_utils.io.datain"></span><p>Created on Mon Aug  2 11:01:11 2021.</p>
 <p>&#64;author: Peter Clark</p>
 <dl class="py function">
+<dt class="sig sig-object py" id="monc_utils.io.datain.add_grid_attrs">
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">add_grid_attrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coord_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">DataArray</span></span></span><a class="headerlink" href="#monc_utils.io.datain.add_grid_attrs" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add grid_type, grid spacing and domain size to field.attrs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>field</strong> (<em>xr.DataArray</em>) – Any xr.DataArray.</p></li>
+<li><p><strong>coord_name</strong> (<em>str</em>) – dimension name or name part.</p></li>
+<li><p><strong>grid_type</strong> (<em>string</em><em>, </em><em>optional</em>) – Currently one of ‘xy_periodic’, ‘global’ or ‘lam’.
+The default is ‘xy_periodic’.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>field</strong> – Input field with modified attrs grid_type, domain
+and grid spacing.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.DataArray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="monc_utils.io.datain.clean_coords">
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">clean_coords</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_coords</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">DataArray</span></span></span><a class="headerlink" href="#monc_utils.io.datain.clean_coords" title="Permalink to this definition">¶</a></dt>
+<dd><p>Remove unwanted non-dimensional coords from field.
+Will not remove ‘elapsed_time’</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>field</strong> (<em>xr.DataArray</em>) – Any xr.DataArray.</p></li>
+<li><p><strong>keep_coords</strong> (<em>list</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – List of coords to keep. The default is None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>field</strong> – Input DataArray cleaned of unwanted coords.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.DataArray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="monc_utils.io.datain.correct_grid_and_units">
 <span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">correct_grid_and_units</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vard</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io.datain.correct_grid_and_units" title="Permalink to this definition">¶</a></dt>
-<dd><p>Correct input grid specification.</p>
+<dd><p>Correct input grid specification.
+SPECIFIC TO MONC</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>var_name</strong> (<em>str</em>) – Name of variable to retrieve.</p></li>
-<li><p><strong>vard</strong> (<em>xarray.core.dataarray.DataArray</em>) – Input (at least 2D) data.</p></li>
-<li><p><strong>source_dataset</strong> (<em>xarray.core.dataset.Dataset</em>) – Source dataset for vard</p></li>
+<li><p><strong>vard</strong> (<em>xr.core.dataarray.DataArray</em>) – Input (at least 2D) data.</p></li>
+<li><p><strong>source_dataset</strong> (<em>xr.core.dataset.Dataset</em>) – Source dataset for vard</p></li>
 <li><p><strong>options</strong> (<em>dict</em><em>(</em><em>optional - default=None</em><em>)</em>) – Options possibly used are ‘dx’ and ‘dy’.</p></li>
 </ul>
 </dd>
@@ -97,31 +142,13 @@ the required grid and the name appended <code class="docutils literal notranslat
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="monc_utils.io.datain.get_derived_vars">
-<span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">get_derived_vars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derived_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io.datain.get_derived_vars" title="Permalink to this definition">¶</a></dt>
-<dd><p>Get data from source_dataset and compute required variable.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>source_dataset</strong> (<em>xarray Dataset</em>) – Input (at least 2D) data.</p></li>
-<li><p><strong>ref_dataset</strong> (<em>xarray Dataset</em>) – Contains reference profiles. Can be None.</p></li>
-<li><p><strong>var_name</strong> (<em>str</em>) – Name of variable to retrieve.</p></li>
-<li><p><strong>derived_vars</strong> (<em>dict</em>) – Maps var_name to function name and argument list.</p></li>
-<li><p><strong>options</strong> (<em>dict</em><em> (</em><em>optional - default=None</em><em>)</em>) – Options. Options possibly used are ‘dx’ and ‘dy’.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>vard</strong> – DESCRIPTION.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>TYPE</p>
-</dd>
-</dl>
-</dd></dl>
+<dt class="sig sig-object py" id="monc_utils.io.datain.get_processed_var">
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">get_processed_var</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_none</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io.datain.get_processed_var" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="monc_utils.io.datain.get_data">
-<span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">get_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_none</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io.datain.get_data" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">get_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_none</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io.datain.get_data" title="Permalink to this definition">¶</a></dt>
 <dd><p>Extract data or derived data field from source NetCDF dataset.</p>
 <p>If var_name is in source_dataset it is retrieved; if one of the primary
 variables with a key in var_properties the grid is corrected.
@@ -139,7 +166,6 @@ alias present in source_dataset is retrieved and renamed to var_name.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>source_dataset</strong> (<em>xarray Dataset</em>) – Input (at least 2D) data.</p></li>
-<li><p><strong>ref_dataset</strong> (<em>xarray Dataset</em>) – Contains reference profiles. Can be None.</p></li>
 <li><p><strong>var_name</strong> (<em>str</em>) – Name of variable to retrieve.</p></li>
 <li><p><strong>options</strong> (<em>dict</em><em> (</em><em>optional - default=None</em><em>)</em>) – Options possibly used are ‘dx’ and ‘dy’.</p></li>
 <li><p><strong>allow_none</strong> (<em>bool</em><em> (</em><em>optional - default=False</em><em>)</em>) – If True, return None if not found.</p></li>
@@ -156,15 +182,60 @@ alias present in source_dataset is retrieved and renamed to var_name.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="monc_utils.io.datain.get_derived_vars">
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">get_derived_vars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derived_vars:</span> <span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options:</span> <span class="pre">~typing.Optional[dict]</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_data_fn:</span> <span class="pre">callable</span> <span class="pre">=</span> <span class="pre">&lt;function</span> <span class="pre">get_data&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io.datain.get_derived_vars" title="Permalink to this definition">¶</a></dt>
+<dd><p>Get data from source_dataset and compute required variable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>source_dataset</strong> (<em>xarray Dataset</em>) – Input (at least 2D) data.</p></li>
+<li><p><strong>var_name</strong> (<em>str</em>) – Name of variable to retrieve.</p></li>
+<li><p><strong>derived_vars</strong> (<em>dict</em>) – Maps var_name to function name and argument list.</p></li>
+<li><p><strong>options</strong> (<em>dict</em><em> (</em><em>optional - default=None</em><em>)</em>) – Options. Options possibly used are ‘dx’ and ‘dy’.</p></li>
+<li><p><strong>get_data_fn</strong> (<em>callable</em>) – Function used to</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>vard</strong> – DESCRIPTION.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>TYPE</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="monc_utils.io.datain.get_derivative">
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">get_derivative</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options:</span> <span class="pre">~typing.Optional[dict]</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_none:</span> <span class="pre">bool</span> <span class="pre">=</span> <span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_data_fn:</span> <span class="pre">callable</span> <span class="pre">=</span> <span class="pre">&lt;function</span> <span class="pre">get_data&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io.datain.get_derivative" title="Permalink to this definition">¶</a></dt>
+<dd><p>Get data from source_dataset and compute required variable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>source_dataset</strong> (<em>xarray Dataset</em>) – Input (at least 2D) data.</p></li>
+<li><p><strong>var_name</strong> (<em>str</em>) – Should be of form dbyds(variable) where variable is name of
+variable to retrieve and s=x or y or z.</p></li>
+<li><p><strong>options</strong> (<em>dict</em><em> (</em><em>optional - default=None</em><em>)</em>) – Options. Options possibly used are ‘dx’ and ‘dy’.</p></li>
+<li><p><strong>allow_none</strong> (<em>bool</em><em> (</em><em>optional - default=False</em><em>)</em>) – If True, return None if not found.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>vard</strong> – DESCRIPTION.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>TYPE</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="monc_utils.io.datain.get_and_transform">
-<span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">get_and_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'p'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io.datain.get_and_transform" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">get_and_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'p'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io.datain.get_and_transform" title="Permalink to this definition">¶</a></dt>
 <dd><p>Extract data from dataset and transform to alternative grid.</p>
 <p>See get_data for derived variables.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>source_dataset</strong> (<em>xarray Dataset</em>) – Input (at least 2D) data.</p></li>
-<li><p><strong>ref_dataset</strong> (<em>xarray Dataset</em>) – Contains reference profiles. Can be None.</p></li>
 <li><p><strong>var_name</strong> (<em>str</em>) – Name of variable to retrieve.</p></li>
 <li><p><strong>options</strong> (<em>dict</em><em> (</em><em>optional - default=None</em><em>)</em>) – Options. Options possibly used are ‘dx’ and ‘dy’.</p></li>
 <li><p><strong>grid</strong> (<em>str</em><em>, </em><em>optional</em>) – Destination grid ‘u’, ‘v’, ‘w’ or ‘p’. Default is ‘p’.</p></li>
@@ -182,7 +253,7 @@ alias present in source_dataset is retrieved and renamed to var_name.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="monc_utils.io.datain.get_data_on_grid">
-<span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">get_data_on_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derived_dataset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'p'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io.datain.get_data_on_grid" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">get_data_on_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derived_dataset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'p'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io.datain.get_data_on_grid" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find data from source_dataset remapped to destination grid.</p>
 <p>Uses data from derived_dataset if present, otherwise uses
 get_and_transform to input from source_dataset and remap grid.
@@ -193,7 +264,6 @@ derived_dataset.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>source_dataset</strong> (<em>xarray Dataset</em>) – Input (at least 2D) data.</p></li>
-<li><p><strong>ref_dataset</strong> (<em>xarray Dataset</em>) – Contains reference profiles. Can be None.</p></li>
 <li><p><strong>var_name</strong> (<em>str</em>) – Name of variable to retrieve.</p></li>
 <li><p><strong>derived_dataset</strong> (<em>dict</em><em>, </em><em>optional</em>) – ‘ds’ points to xarray Dataset, ‘file’ to output file path.</p></li>
 <li><p><strong>options</strong> (<em>dict</em><em>, </em><em>(</em><em>optional - default=None</em><em>)</em>) – Options. Options possibly used are ‘dx’ and ‘dy’.</p></li>
@@ -212,7 +282,7 @@ derived_dataset.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="monc_utils.io.datain.get_pref">
-<span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">get_pref</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io.datain.get_pref" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">get_pref</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io.datain.get_pref" title="Permalink to this definition">¶</a></dt>
 <dd><p>Get reference pressure profile for source_dataset.</p>
 <p>Calculate from ref_dataset or from surface_press in source_dataset
 options_database and options[‘th_ref’].</p>
@@ -232,12 +302,12 @@ options_database and options[‘th_ref’].</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="monc_utils.io.datain.get_thref">
-<span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">get_thref</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ref_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io.datain.get_thref" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">monc_utils.io.datain.</span></span><span class="sig-name descname"><span class="pre">get_thref</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#monc_utils.io.datain.get_thref" title="Permalink to this definition">¶</a></dt>
 <dd><p>Get thref profile from ref_dataset.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ref_dataset</strong> (<em>netCDF4 file</em><em> or </em><em>None</em>) – MONC output file containing pref</p></li>
+<li><p><strong>source_dataset</strong> (<em>netCDF4 file</em><em> or </em><em>None</em>) – MONC output file containing pref</p></li>
 <li><p><strong>options</strong> (<em>dict</em>) – Options. Options possibly used are th_ref.</p></li>
 </ul>
 </dd>
@@ -318,7 +388,7 @@ options_database and options[‘th_ref’].</p>
         <li class="right" >
           <a href="io.html" title="The io sub-package."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">monc_utils 0.4.2 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">monc_utils 0.5.5 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="io.html" >The io sub-package.</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">The datain module.</a></li> 
       </ul>

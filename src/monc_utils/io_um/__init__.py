@@ -14,12 +14,12 @@ um_datain_options = {'coord_type':'cartesian',
                      'out_prec':'float32',
                      }
 
-PGRID = [False,False,False]
-UGRID = [True,False,False]
-VGRID = [False,True,False]
-WGRID = [False,False,True]
+PGRID = (False,False,False)
+UGRID = (True,False,False)
+VGRID = (False,True,False)
+WGRID = (False,False,True)
 TGRID = WGRID
-BGRID = [True,True,False]
+BGRID = (True,True,False)
 
 var_properties = {"u":{"grid":UGRID,
                        "units":'m.s-1'},
@@ -85,6 +85,7 @@ stash_map = { 'u'                  : 'm01s00i002',
               'p_th'               : 'm01s00i408',
               'p'                  : 'm01s00i408',
               'p_surf'             : 'm01s00i409',
+              'pressure'           : 'm01s00i408',
               'cloud fraction'     : 'm01s00i266',
               'rainrate'           : 'm01s04i203',
               "traj_tracer_xr"     : 'm01s00i700',
@@ -98,6 +99,7 @@ stash_map = { 'u'                  : 'm01s00i002',
               'u_b'                : 'm01s15i002',
               'v_b'                : 'm01s15i003',
               'air_temperature'    : 'm01s16i004',
+              'T'                  : 'm01s16i004',
             }
 
 def inverse_lookup(item, indict):

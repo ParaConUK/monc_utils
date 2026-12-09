@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
-    <title>Introduction &#8212; monc_utils 0.4.2 documentation</title>
+    <title>Introduction &#8212; monc_utils 0.5.5 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css" />
     <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
@@ -34,7 +34,7 @@
         <li class="right" >
           <a href="index.html" title="Welcome to monc_utils’s documentation!"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">monc_utils 0.4.2 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">monc_utils 0.5.5 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Introduction</a></li> 
       </ul>
     </div>  
@@ -59,11 +59,11 @@ These have names; this package follows the following naming convention.</p>
 <li><p>Variables or derived variables read from the source or reference file using <a class="reference internal" href="datain.html#monc_utils.io.datain.get_data_on_grid" title="monc_utils.io.datain.get_data_on_grid"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_data_on_grid()</span></code></a> behave as above but have the grid name appended to the variable name, e.g. <code class="docutils literal notranslate"><span class="pre">u_on_w</span></code>. If <code class="docutils literal notranslate"><span class="pre">options['save_all']</span></code> is set to <code class="docutils literal notranslate"><span class="pre">'yes'</span></code>, the variable is retrieved from the derived data file if already there and stored to it if not.</p></li>
 </ul>
 </div></blockquote>
-<p>Similar functionality has now been added to allow idealised UM data in NetCDF form to be read to look like MONC data, allowing similar derived variable. See <a class="reference internal" href="datain_um.html#module-monc_utils.io_um.datain" title="monc_utils.io_um.datain"><code class="xref py py-func docutils literal notranslate"><span class="pre">datain()</span></code></a>.</p>
+<p>Similar functionality has now been added to allow idealised UM data in NetCDF form to be read to look like MONC data, allowing similar derived variable. See <code class="xref py py-func docutils literal notranslate"><span class="pre">datain()</span></code>.</p>
 </section>
 <section id="input-transforms">
 <h1>Input Transforms<a class="headerlink" href="#input-transforms" title="Permalink to this heading">¶</a></h1>
-<p>Basic variables (<code class="docutils literal notranslate"><span class="pre">'u'</span></code>, <code class="docutils literal notranslate"><span class="pre">'v'</span></code>, <code class="docutils literal notranslate"><span class="pre">'w'</span></code>, <code class="docutils literal notranslate"><span class="pre">'th'</span></code>, <code class="docutils literal notranslate"><span class="pre">'p'</span></code>, <code class="docutils literal notranslate"><span class="pre">'q_vapour'</span></code>, <code class="docutils literal notranslate"><span class="pre">'q_cloud_liquid_mass'</span></code>, <code class="docutils literal notranslate"><span class="pre">'q_cloud_ice_mass'</span></code>) are expected to be available in the input file.
+<p>Basic variables (<code class="docutils literal notranslate"><span class="pre">'u'</span></code>, <code class="docutils literal notranslate"><span class="pre">'v'</span></code>, <code class="docutils literal notranslate"><span class="pre">'w'</span></code>, <code class="docutils literal notranslate"><span class="pre">'theta'</span></code>, <code class="docutils literal notranslate"><span class="pre">'pressure'</span></code>, <code class="docutils literal notranslate"><span class="pre">'q_vapour'</span></code>, <code class="docutils literal notranslate"><span class="pre">'q_cloud_liquid_mass'</span></code>, <code class="docutils literal notranslate"><span class="pre">'q_cloud_ice_mass'</span></code>) are expected to be available in the input file.
 If MONC is used, the horizontal grid specification is corrected on input to <code class="docutils literal notranslate"><span class="pre">'x_p'</span></code> or <code class="docutils literal notranslate"><span class="pre">'x_u'</span></code>, <code class="docutils literal notranslate"><span class="pre">'y_p'</span></code> or <code class="docutils literal notranslate"><span class="pre">'y_v'</span></code> as appropriate.
 Similarly, <code class="docutils literal notranslate"><span class="pre">'z'</span></code> is changed to <code class="docutils literal notranslate"><span class="pre">'z_w'</span></code> and <code class="docutils literal notranslate"><span class="pre">'zn'</span></code> is to <code class="docutils literal notranslate"><span class="pre">'z_p'</span></code>.</p>
 <p>To facilitate use of other models, a list of aliases can be provided under the key ‘aliases’ to translate variable names.</p>
@@ -72,13 +72,13 @@ Similarly, <code class="docutils literal notranslate"><span class="pre">'z'</spa
 Examples are:</p>
 <table class="docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">'th_L'</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">'theta_L'</span></code></p></td>
 <td><p>Liquid water potential temperature  <img class="math" src="_images/math/5aedef230ab5aab17c013808b691bfe393cec831.png" alt="\theta_L"/>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'th_v'</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'theta_v'</span></code></p></td>
 <td><p>Virtual potential temperature  <img class="math" src="_images/math/f0ec08091b2bd6bce618e4a034b692d310c0fe43.png" alt="\theta_v"/>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">'th_w'</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">'theta_w'</span></code></p></td>
 <td><p>Wet bulb potential temperature  <img class="math" src="_images/math/654b7413ae4e620cf27d9c99e0d8c0bd57c4d184.png" alt="\theta_w"/>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'q_total'</span></code></p></td>
@@ -90,16 +90,10 @@ where the mean is the domain mean.</p></td>
 </tr>
 </tbody>
 </table>
-<p>Spatial derivatives can be specified e.g. <code class="docutils literal notranslate"><span class="pre">'dbydx(th)'</span></code>.
-Multiple (nested) derivatives are allowed, e.g. <code class="docutils literal notranslate"><span class="pre">'dbydy(dbydx(th))'</span></code>.
+<p>Spatial derivatives can be specified e.g. <code class="docutils literal notranslate"><span class="pre">'dbydx(theta)'</span></code>.
+Multiple (nested) derivatives are allowed, e.g. <code class="docutils literal notranslate"><span class="pre">'dbydy(dbydx(theta))'</span></code>.
 These are read in using <a class="reference internal" href="datain.html#monc_utils.io.datain.get_data" title="monc_utils.io.datain.get_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_data()</span></code></a> and computed on a native grid, but may be conformed to a requuired grid as per any other variable using <a class="reference internal" href="datain.html#monc_utils.io.datain.get_data_on_grid" title="monc_utils.io.datain.get_data_on_grid"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_data_on_grid()</span></code></a>.
 The derivatives are calculated using <a class="reference internal" href="difference_ops.html#module-monc_utils.data_utils.difference_ops" title="monc_utils.data_utils.difference_ops"><code class="xref py py-mod docutils literal notranslate"><span class="pre">difference_ops</span></code></a> module that now has general, grid-aware derivative and averaging functions.</p>
-<aside class="topic">
-<p class="topic-title">New at 0.4.0</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">io_um</span></code> package reads data from idealised UM runs NetCDF output in a form similar to MONC, so that all of the input transforms can be used.
-It adds the <code class="docutils literal notranslate"><span class="pre">'ref'</span></code> suffix that reads in just the first time and returns a horizontal average. This is provided to approximate the MONC reference state used especially to compute buoyancy.
-<strong>This functionality is not available for MONC (and should not be needed)</strong>.</p>
-</aside>
 <div class="admonition-todo admonition" id="id1">
 <p class="admonition-title">Todo</p>
 <p>Code to calculate the deformation field and hence shear and vorticity has also been implemented but needs full integration.</p>
@@ -107,12 +101,28 @@ It adds the <code class="docutils literal notranslate"><span class="pre">'ref'</
 </section>
 <section id="version-history">
 <h1>Version History<a class="headerlink" href="#version-history" title="Permalink to this heading">¶</a></h1>
-<p>Latest version is 0.4.0</p>
+<p>Latest version is 0.5.5</p>
+<aside class="topic">
+<p class="topic-title">New at 0.5.4</p>
+<ol class="arabic simple">
+<li><p>Substantial changes to the <code class="docutils literal notranslate"><span class="pre">io_um</span></code> package to deal with global and lam domains as well as biperiodic.</p></li>
+</ol>
+</aside>
+<aside class="topic">
+<p class="topic-title">New at 0.5.0</p>
+<ol class="arabic simple">
+<li><p>Changed name of variables to remove possible confusion. <code class="docutils literal notranslate"><span class="pre">'th'</span></code> and <code class="docutils literal notranslate"><span class="pre">'p'</span></code> are MONC prognostic variables - differences from the reference state. <code class="docutils literal notranslate"><span class="pre">'theta'</span></code> and <code class="docutils literal notranslate"><span class="pre">'pressure'</span></code> have the reference state added. <code class="docutils literal notranslate"><span class="pre">'thref'</span></code> and <code class="docutils literal notranslate"><span class="pre">'pref'</span></code> are the refence state.</p></li>
+<li><p>Removed``ref_dataset`` as source of reference data. Please ensure reference profiles are available in input dataset if needed.</p></li>
+</ol>
+</aside>
 <aside class="topic">
 <p class="topic-title">New at 0.4.0</p>
 <ol class="arabic simple">
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">io_um</span></code> package.</p></li>
 </ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">io_um</span></code> package reads data from idealised UM runs NetCDF output in a form similar to MONC, so that all of the input transforms can be used.
+It adds the <code class="docutils literal notranslate"><span class="pre">'ref'</span></code> suffix that reads in just the first time and returns a horizontal average. This is provided to approximate the MONC reference state used especially to compute buoyancy.
+<strong>This functionality is not available for MONC (and should not be needed)</strong>.</p>
 </aside>
 <aside class="topic">
 <p class="topic-title">New at 0.3.0</p>
@@ -205,7 +215,7 @@ It adds the <code class="docutils literal notranslate"><span class="pre">'ref'</
         <li class="right" >
           <a href="index.html" title="Welcome to monc_utils’s documentation!"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">monc_utils 0.4.2 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">monc_utils 0.5.5 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Introduction</a></li> 
       </ul>
     </div>

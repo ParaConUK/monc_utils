@@ -33,11 +33,11 @@ A number of derived variables have been implemented that are calculated provided
 Examples are:
 
 +---------------+---------------------------------------------------------------+
-|``'theta_L'``     | Liquid water potential temperature  :math:`\theta_L`.         |
+|``'theta_L'``  | Liquid water potential temperature  :math:`\theta_L`.         |
 +---------------+---------------------------------------------------------------+
-|``'theta_v'``     | Virtual potential temperature  :math:`\theta_v`.              |
+|``'theta_v'``  | Virtual potential temperature  :math:`\theta_v`.              |
 +---------------+---------------------------------------------------------------+
-|``'theta_w'``     | Wet bulb potential temperature  :math:`\theta_w`.             |
+|``'theta_w'``  | Wet bulb potential temperature  :math:`\theta_w`.             |
 +---------------+---------------------------------------------------------------+
 |``'q_total'``  | Total water  :math:`q_t`.                                     |
 +---------------+---------------------------------------------------------------+
@@ -50,19 +50,13 @@ Multiple (nested) derivatives are allowed, e.g. ``'dbydy(dbydx(theta))'``.
 These are read in using :py:func:`~monc_utils.io.datain.get_data` and computed on a native grid, but may be conformed to a requuired grid as per any other variable using :py:func:`~monc_utils.io.datain.get_data_on_grid`.
 The derivatives are calculated using :py:mod:`~monc_utils.data_utils.difference_ops` module that now has general, grid-aware derivative and averaging functions.
 
-.. topic:: New at 0.4.0
-
-	The ``io_um`` package reads data from idealised UM runs NetCDF output in a form similar to MONC, so that all of the input transforms can be used. 
-	It adds the ``'ref'`` suffix that reads in just the first time and returns a horizontal average. This is provided to approximate the MONC reference state used especially to compute buoyancy. 
-	**This functionality is not available for MONC (and should not be needed)**. 
-
 .. todo:: Code to calculate the deformation field and hence shear and vorticity has also been implemented but needs full integration.
 
 ===============
 Version History
 ===============
 
-Latest version is 0.5.4
+Latest version is 0.5.5
 
 .. topic:: New at 0.5.4
 
@@ -76,6 +70,10 @@ Latest version is 0.5.4
 .. topic:: New at 0.4.0
 
 	#. Added ``io_um`` package.
+
+	The ``io_um`` package reads data from idealised UM runs NetCDF output in a form similar to MONC, so that all of the input transforms can be used. 
+	It adds the ``'ref'`` suffix that reads in just the first time and returns a horizontal average. This is provided to approximate the MONC reference state used especially to compute buoyancy. 
+	**This functionality is not available for MONC (and should not be needed)**. 
 
 
 .. topic:: New at 0.3.0
